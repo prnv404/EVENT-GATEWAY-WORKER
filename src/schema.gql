@@ -1,0 +1,308 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+"""Application object type"""
+type AppModel {
+  """connections"""
+  connections: [ConnectionModel!]!
+
+  """Application created at"""
+  createdAt: DateTime!
+
+  """Application description"""
+  description: String
+
+  """destinations"""
+  destinations: [DestinationModel!]!
+
+  """Application disabled at"""
+  disabledAt: DateTime
+
+  """Application id"""
+  id: Int!
+
+  """Application is active"""
+  is_active: Boolean!
+
+  """Application name"""
+  name: String!
+
+  """Application slug"""
+  slug: String!
+
+  """sources"""
+  sources: [SourceModel!]!
+
+  """Application status"""
+  status: String
+
+  """Application updated at"""
+  updatedAt: DateTime!
+
+  """Application user id"""
+  user_id: Int!
+}
+
+"""Connection Model"""
+type ConnectionModel {
+  app_id: Int!
+  createdAt: DateTime!
+  description: String!
+
+  """destination"""
+  destination: DestinationModel
+  destination_id: Int!
+  disabledAt: DateTime!
+  full_name: String!
+  id: Int!
+  name: String!
+  pausedAt: DateTime!
+  rules: [String!]!
+
+  """source"""
+  source: SourceModel
+  source_id: Int!
+  updatedAt: DateTime!
+}
+
+input CreateAppDto {
+  description: String
+  name: String!
+  slug: String
+  user_id: Int!
+}
+
+input CreateConnectionDto {
+  app_id: Int!
+  description: String
+  destination_id: Int!
+  full_name: String!
+  name: String!
+  rules: [String!]
+  source_id: Int!
+}
+
+input CreateConnectionWithAllDto {
+  app_id: Int!
+  description: String
+  destination: CreateDestinationDto!
+  full_name: String!
+  name: String!
+  rules: [String!]
+  source: CreateSourceDto!
+}
+
+input CreateDestinationDto {
+  """App ID of the destination"""
+  app_id: Int!
+
+  """Config of the destination"""
+  config: JSONObject
+
+  """Description of the destination"""
+  description: String
+
+  """Name of the destination"""
+  name: String!
+
+  """Type of the destination"""
+  type: String!
+
+  """URL of the destination"""
+  url: String!
+}
+
+input CreateSourceDto {
+  app_id: Int!
+  config: JSONObject!
+  name: String!
+  type: String!
+  url: String
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+"""Destination Model"""
+type DestinationModel {
+  app_id: Int!
+  config: JSONObject!
+  createdAt: DateTime!
+  description: String!
+  disabledAt: DateTime!
+  id: Int!
+  name: String!
+  type: String!
+  updatedAt: DateTime!
+  url: String!
+}
+
+"""
+The `JSONObject` scalar type represents JSON objects as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSONObject
+
+type Mutation {
+  create_app(app: CreateAppDto!): AppModel!
+  create_connection(data: CreateConnectionDto!): ConnectionModel!
+  create_connection_with_endpoints(data: CreateConnectionWithAllDto!): ConnectionModel!
+  create_destination(destination: CreateDestinationDto!): DestinationModel!
+  create_source(source: CreateSourceDto!): SourceModel!
+  delete_app(app_id: Int!): AppModel!
+  delete_connection(id: Int!): ConnectionModel!
+  delete_destination(id: Int!): DestinationModel!
+  delete_source(id: Int!): SourceModel!
+  updateUser(data: UpdateUserDto!, id: Int!): UserModel!
+  update_app(app: UpdateAppDto!, app_id: Int!): AppModel!
+  update_connection(data: UpdateConnectionDto!, id: Int!): ConnectionModel!
+  update_destination(destination: UpdateDestinationDto!, id: Int!): DestinationModel!
+  update_source(id: Int!, source: UpdateSourceDto!): SourceModel!
+}
+
+type Query {
+  getUser: UserModel!
+  get_all_apps: [AppModel!]!
+  get_all_connections: [ConnectionModel!]!
+  get_all_destinations(app_id: Int!): [DestinationModel!]!
+  get_all_sources: [SourceModel!]!
+  get_app(app_id: Int!): AppModel!
+  get_connection(id: Int!): ConnectionModel!
+  get_destination(id: Int!): DestinationModel!
+  get_source(id: Int!): SourceModel!
+}
+
+"""Source object type"""
+type SourceModel {
+  """Source app id"""
+  app_id: Int!
+
+  """Source authenticated"""
+  authenticated: Boolean!
+
+  """Source config"""
+  config: JSONObject!
+
+  """Source created at"""
+  createdAt: DateTime!
+
+  """Source description"""
+  description: String
+
+  """Source disabled at"""
+  disabledAt: DateTime
+
+  """Source id"""
+  id: Int!
+
+  """Source name"""
+  name: String!
+
+  """Source type"""
+  type: String!
+
+  """Source updated at"""
+  updatedAt: DateTime!
+
+  """Source url"""
+  url: String!
+
+  """Source uuid"""
+  uuid: String!
+}
+
+input UpdateAppDto {
+  description: String
+  is_active: Boolean
+  name: String
+  slug: String
+}
+
+input UpdateConnectionDto {
+  app_id: Int
+  description: String
+  destination_id: Int
+  full_name: String
+  name: String
+  rules: [String!]
+  source_id: Int
+}
+
+input UpdateDestinationDto {
+  """App ID of the destination"""
+  app_id: Int!
+
+  """Config of the destination"""
+  config: JSONObject!
+
+  """Description of the destination"""
+  description: String!
+
+  """Name of the destination"""
+  name: String!
+
+  """Type of the destination"""
+  type: String!
+
+  """URL of the destination"""
+  url: String!
+}
+
+input UpdateSourceDto {
+  config: JSONObject
+  name: String
+  type: String
+  url: String
+}
+
+input UpdateUserDto {
+  clerkId: String
+  email: String
+  firstName: String
+  imageUrl: String
+  isActive: Boolean
+  lastName: String
+  name: String
+  role: String
+}
+
+"""User object type"""
+type UserModel {
+  """User clerk id"""
+  clerkId: String!
+
+  """User created at"""
+  createdAt: DateTime!
+
+  """User email"""
+  email: String!
+
+  """User first name"""
+  firstName: String!
+
+  """User id"""
+  id: Int!
+
+  """User image url"""
+  imageUrl: String!
+
+  """User is active"""
+  isActive: Boolean!
+
+  """User last name"""
+  lastName: String!
+
+  """User last sign in at"""
+  lastSignInAt: DateTime!
+
+  """User name"""
+  name: String!
+
+  """User role"""
+  role: String!
+
+  """User updated at"""
+  updatedAt: DateTime!
+}
