@@ -12,22 +12,22 @@ import { RabbitMQModule } from './common/queue/rabbitmq.module';
 import { TerminusModule } from '@nestjs/terminus';
 
 @Module({
-  imports: [
-    AppConfigModule,
-    DatabaseModule,
-    TerminusModule,
-    RabbitMQModule,
-    GraphqlConfigModule, // ← Must come before feature modules
-  ],
-  controllers: [],
-  providers: [
-    AppService,
-    ComplexityPlugin,
-    LoggingPlugin,
-    {
-      provide: APP_FILTER,
-      useClass: GraphqlExceptionFilter,
-    },
-  ],
+    imports: [
+        AppConfigModule,
+        DatabaseModule,
+        TerminusModule,
+        RabbitMQModule,
+        GraphqlConfigModule, // ← Must come before feature modules
+    ],
+    controllers: [],
+    providers: [
+        AppService,
+        ComplexityPlugin,
+        LoggingPlugin,
+        {
+            provide: APP_FILTER,
+            useClass: GraphqlExceptionFilter,
+        },
+    ],
 })
 export class AppModule {}

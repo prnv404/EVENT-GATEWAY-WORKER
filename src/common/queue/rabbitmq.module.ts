@@ -7,14 +7,14 @@ import rabbitmqConfig from './rabbitmq.config';
 
 @Global()
 @Module({
-  imports: [ConfigModule.forFeature(rabbitmqConfig)],
-  providers: [RabbitMQService, RabbitMQHealthIndicator],
-  exports: [RabbitMQService, RabbitMQHealthIndicator],
+    imports: [ConfigModule.forFeature(rabbitmqConfig)],
+    providers: [RabbitMQService, RabbitMQHealthIndicator],
+    exports: [RabbitMQService, RabbitMQHealthIndicator],
 })
 export class RabbitMQModule implements OnModuleInit {
-  constructor(private readonly rabbitMQService: RabbitMQService) {}
+    constructor(private readonly rabbitMQService: RabbitMQService) {}
 
-  async onModuleInit() {
-    this.rabbitMQService.connect();
-  }
+    async onModuleInit() {
+        this.rabbitMQService.connect();
+    }
 }

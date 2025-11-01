@@ -6,15 +6,15 @@ import { TypedConfigService } from './config.service';
 
 @Global()
 @Module({
-  imports: [
-    ConfigModule.forRoot({
-      isGlobal: true,
-      validate: validateEnv,
-      cache: true,
-      expandVariables: true,
-    }),
-  ],
-  providers: [TypedConfigService],
-  exports: [ConfigModule, TypedConfigService],
+    imports: [
+        ConfigModule.forRoot({
+            isGlobal: true,
+            validate: validateEnv,
+            cache: true,
+            expandVariables: true,
+        }),
+    ],
+    providers: [TypedConfigService],
+    exports: [ConfigModule, TypedConfigService],
 })
 export class AppConfigModule {}

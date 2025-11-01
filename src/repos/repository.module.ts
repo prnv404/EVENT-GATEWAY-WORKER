@@ -8,8 +8,8 @@ import { DatabaseModule } from '../database/drizzle.module';
  */
 @Global()
 @Module({
-  imports: [DatabaseModule],
-  providers: [],
-  exports: [],
+    imports: [DatabaseModule],
+    providers: [],
+    exports: [],
 })
 export class RepositoryModule {}

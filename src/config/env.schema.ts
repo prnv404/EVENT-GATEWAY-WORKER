@@ -2,34 +2,34 @@
 import { z } from 'zod';
 
 export const envSchema = z.object({
-  NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+    NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
 
-  PORT: z.coerce.number().default(3000),
+    PORT: z.coerce.number().default(3000),
 
-  JWT_SECRET: z.string().min(16, 'JWT_SECRET must be at least 16 characters long'),
-  JWT_EXPIRES_IN: z.string().default('1h'),
+    JWT_SECRET: z.string().min(16, 'JWT_SECRET must be at least 16 characters long'),
+    JWT_EXPIRES_IN: z.string().default('1h'),
 
-  API_KEY: z.string().optional(),
+    API_KEY: z.string().optional(),
 
-  LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
-  DATABASE_HOST: z.string().default('localhost'),
-  DATABASE_PORT: z.coerce.number().default(5432),
-  DATABASE_USER: z.string().default('postgres'),
-  DATABASE_PASSWORD: z.string().default(''),
-  DATABASE_NAME: z.string().default('myapp'),
-  DATABASE_SSL: z.coerce.boolean().default(false),
-  DATABASE_POOL_SIZE: z.coerce.number().default(20),
+    LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
+    DATABASE_HOST: z.string().default('localhost'),
+    DATABASE_PORT: z.coerce.number().default(5432),
+    DATABASE_USER: z.string().default('postgres'),
+    DATABASE_PASSWORD: z.string().default(''),
+    DATABASE_NAME: z.string().default('myapp'),
+    DATABASE_SSL: z.coerce.boolean().default(false),
+    DATABASE_POOL_SIZE: z.coerce.number().default(20),
 
-  UPSTASH_REDIS_REST_URL: z.string().url(),
-  UPSTASH_REDIS_REST_TOKEN: z.string(),
+    UPSTASH_REDIS_REST_URL: z.string().url(),
+    UPSTASH_REDIS_REST_TOKEN: z.string(),
 
-  RABBITMQ_URI: z.string().url(),
+    RABBITMQ_URI: z.string().url(),
 
-  CLERK_SECRET_KEY: z.string(),
+    CLERK_SECRET_KEY: z.string(),
 
-  CLERK_WEBHOOK_SIGNING_SECRET: z.string(),
+    CLERK_WEBHOOK_SIGNING_SECRET: z.string(),
 
-  APP_URL: z.string().url(),
+    APP_URL: z.string().url(),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;

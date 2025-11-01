@@ -13,21 +13,21 @@ import { RepositoryModule } from 'src/repos/repository.module';
  * Provides Clerk authentication and authorization
  */
 @Module({
-  imports: [RepositoryModule],
-  controllers: [ClerkWebhookController],
-  providers: [
-    ClerkClientProvider,
-    ClerkService,
-    UserRepo,
-    {
-      provide: APP_GUARD,
-      useClass: ClerkAuthGuard,
-    },
-    {
-      provide: APP_GUARD,
-      useClass: RolesGuard,
-    },
-  ],
-  exports: ['ClerkClient'],
+    imports: [RepositoryModule],
+    controllers: [ClerkWebhookController],
+    providers: [
+        ClerkClientProvider,
+        ClerkService,
+        UserRepo,
+        {
+            provide: APP_GUARD,
+            useClass: ClerkAuthGuard,
+        },
+        {
+            provide: APP_GUARD,
+            useClass: RolesGuard,
+        },
+    ],
+    exports: ['ClerkClient'],
 })
 export class AuthModule {}

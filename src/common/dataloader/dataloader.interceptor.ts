@@ -5,14 +5,14 @@ import { DataLoaderService } from './dataloader.service';
 
 @Injectable()
 export class DataLoaderInterceptor implements NestInterceptor {
-  intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
-    const ctx = GqlExecutionContext.create(context);
-    const request = ctx.getContext().req;
+    intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
+        const ctx = GqlExecutionContext.create(context);
+        const request = ctx.getContext().req;
 
-    if (!request.dataLoaderService) {
-      request.dataLoaderService = new DataLoaderService();
+        if (!request.dataLoaderService) {
+            request.dataLoaderService = new DataLoaderService();
+        }
+
+        return next.handle();
     }
-
-    return next.handle();
-  }
 }

@@ -5,9 +5,9 @@ import { EnvConfig } from './env.schema';
 
 @Injectable()
 export class TypedConfigService {
-  constructor(private readonly configService: ConfigService<EnvConfig, true>) {}
+    constructor(private readonly configService: ConfigService<EnvConfig, true>) {}
 
-  get<K extends keyof EnvConfig>(key: K): EnvConfig[K] {
-    return this.configService.get<K>(key, { infer: true }) as unknown as EnvConfig[K];
-  }
+    get<K extends keyof EnvConfig>(key: K): EnvConfig[K] {
+        return this.configService.get<K>(key, { infer: true }) as unknown as EnvConfig[K];
+    }
 }

@@ -7,28 +7,28 @@ import * as dotenv from 'dotenv';
 dotenv.config();
 
 const runMigrations = async () => {
-  const pool = new Pool({
-    host: process.env.DATABASE_HOST,
-    port: Number(process.env.DATABASE_PORT),
-    user: process.env.DATABASE_USER,
-    password: process.env.DATABASE_PASSWORD,
-    database: process.env.DATABASE_NAME,
-    ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false,
-  });
+    const pool = new Pool({
+        host: process.env.DATABASE_HOST,
+        port: Number(process.env.DATABASE_PORT),
+        user: process.env.DATABASE_USER,
+        password: process.env.DATABASE_PASSWORD,
+        database: process.env.DATABASE_NAME,
+        ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false,
+    });
 
-  const db = drizzle(pool);
+    const db = drizzle(pool);
 
-  console.log('Running migrations...');
+    console.log('Running migrations...');
 
-  await migrate(db, { migrationsFolder: './drizzle/migrations' });
+    await migrate(db, { migrationsFolder: './drizzle/migrations' });
 
-  console.log('Migrations completed successfully!');
+    console.log('Migrations completed successfully!');
 
-  await pool.end();
+    await pool.end();
 };
 
 runMigrations().catch((err) => {
-  console.error('Migration failed!');
-  console.error(err);
-  process.exit(1);
+    console.error('Migration failed!');
+    console.error(err);
+    process.exit(1);
 });
