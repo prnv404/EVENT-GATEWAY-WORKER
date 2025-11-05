@@ -9,39 +9,39 @@ import { GraphQLError, GraphQLFormattedError } from 'graphql';
 
 @Module({
     imports: [
-        GraphQLModule.forRootAsync<ApolloDriverConfig>({
-            driver: ApolloDriver,
-            imports: [ConfigModule],
-            inject: [ConfigService],
-            useFactory: (configService: ConfigService) => ({
-                autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
-                sortSchema: true,
-                playground: false,
-                plugins: [ApolloServerPluginLandingPageLocalDefault()],
-                context: ({ req, res }) => ({ req, res }),
-                formatError: (error: GraphQLError) => {
-                    const graphQLFormattedError: GraphQLFormattedError = {
-                        message: error.message,
-                        extensions: {
-                            code: error.extensions?.code,
-                            ...(configService.get('NODE_ENV') === 'development' && {
-                                stacktrace: error.extensions?.stacktrace,
-                            }),
-                        },
-                    };
-                    return graphQLFormattedError;
-                },
-                buildSchemaOptions: {
-                    numberScalarMode: 'integer',
-                },
-                installSubscriptionHandlers: true,
-                subscriptions: {
-                    'graphql-ws': true,
-                    'subscriptions-transport-ws': true,
-                },
-            }),
-        }),
-    ],
-    exports: [GraphQLModule],
+    //     GraphQLModule.forRootAsync<ApolloDriverConfig>({
+    //         driver: ApolloDriver,
+    //         imports: [ConfigModule],
+    //         inject: [ConfigService],
+    //         useFactory: (configService: ConfigService) => ({
+    //             autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
+    //             sortSchema: true,
+    //             playground: false,
+    //             plugins: [ApolloServerPluginLandingPageLocalDefault()],
+    //             context: ({ req, res }) => ({ req, res }),
+    //             formatError: (error: GraphQLError) => {
+    //                 const graphQLFormattedError: GraphQLFormattedError = {
+    //                     message: error.message,
+    //                     extensions: {
+    //                         code: error.extensions?.code,
+    //                         ...(configService.get('NODE_ENV') === 'development' && {
+    //                             stacktrace: error.extensions?.stacktrace,
+    //                         }),
+    //                     },
+    //                 };
+    //                 return graphQLFormattedError;
+    //             },
+    //             buildSchemaOptions: {
+    //                 numberScalarMode: 'integer',
+    //             },
+    //             installSubscriptionHandlers: true,
+    //             subscriptions: {
+    //                 'graphql-ws': true,
+    //                 'subscriptions-transport-ws': true,
+    //             },
+    //         }),
+    //     }),
+     ]
+    // exports: [GraphQLModule],
 })
 export class GraphqlConfigModule {}

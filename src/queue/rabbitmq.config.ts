@@ -5,6 +5,11 @@ export default registerAs('rabbitmq', () => ({
     uri: process.env.RABBITMQ_URI,
     exchanges: [
         {
+            name: 'main.exchange',
+            type: 'topic',
+            options: { durable: true },
+        },
+        {
             name: 'dlx.exchange',
             type: 'topic',
             options: { durable: true },
@@ -18,6 +23,7 @@ export default registerAs('rabbitmq', () => ({
     queues: [
         {
             name: 'event.queue',
+            exchange: 'event.exchange',
             type: 'queue',
             routingKey: 'event.created',
             options: { durable: true },

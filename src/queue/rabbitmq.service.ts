@@ -36,7 +36,7 @@ export class RabbitMQService implements OnModuleDestroy {
         const options = this.configService.get('rabbitmq.connectionOptions');
 
         try {
-            this.logger.log('Connecting to RabbitMQ...');
+            this.logger.log(`Connecting to RabbitMQ at ${uri}...`);
             this.connection = await amqp.connect(uri, options);
 
             this.connection.on('error', (err) => {
@@ -93,9 +93,10 @@ export class RabbitMQService implements OnModuleDestroy {
             await this.channel.assertQueue(queue.name, queue.options);
 
             if (queue.routingKey) {
-                const exchangeName = queue.name.includes('.dlq') ? 'dlx.exchange' : 'main.exchange';
+                const exchangeName = queue.exchange || 'main.exchange';
 
                 await this.channel.bindQueue(queue.name, exchangeName, queue.routingKey);
+                this.logger.log(`Queue '${queue.name}' bound to exchange '${exchangeName}' with routing key '${queue.routingKey}'`);
             }
 
             this.logger.log(`Queue '${queue.name}' created and bound`);
@@ -144,6 +145,7 @@ export class RabbitMQService implements OnModuleDestroy {
             if (!result) {
                 this.logger.warn('Message was buffered due to flow control');
             }
+            this.logger.log(`Published message to exchange '${exchange}' with routing key '${routingKey}'`);
 
             return result;
         } catch (err) {
@@ -163,16 +165,22 @@ export class RabbitMQService implements OnModuleDestroy {
         const { consumerTag } = await this.channel.consume(
             queue,
             async (msg) => {
-                if (!msg) return;
+                if (!msg) {
+                    this.logger.warn(`Received null message from queue '${queue}'`);
+                    return;
+                }
 
                 try {
+                    this.logger.log(`📨 Raw message received from '${queue}' - Exchange: ${msg.fields.exchange}, RoutingKey: ${msg.fields.routingKey}`);
                     const content = JSON.parse(msg.content.toString());
+                    this.logger.log(`📦 Parsed message content from '${queue}'`);
                     const retryCount = (msg.properties.headers?.['x-retry-count'] as number) || 0;
 
                     await handler(content);
 
                     if (!options?.noAck) {
                         this.channel?.ack(msg);
+                        this.logger.log(`✅ Message acknowledged from '${queue}'`);
                     }
                 } catch (err) {
                     this.logger.error(`Error processing message from ${queue}:`, err);
@@ -183,7 +191,7 @@ export class RabbitMQService implements OnModuleDestroy {
         );
 
         this.consumerTags.push(consumerTag);
-        this.logger.log(`Consumer started for queue '${queue}' with tag '${consumerTag}'`);
+        this.logger.log(`🎧 Consumer started for queue '${queue}' with tag '${consumerTag}'`);
 
         return consumerTag;
     }
